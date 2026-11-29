@@ -154,5 +154,5 @@
 - [fxplat tail-capture track](fxplat-tail-capture-track.md) — CAPTURE big event moves (convex trend-following), crypto-first, equities out; draft on claude/tail-capture; awaiting §8 reaction
 - [gateway 3D Print feature](gateway-3d-print-feature.md) — upload pic → TRELLIS.2/Pixal3D → print-ready STL; 1 GPU run pending
 - [Leonardo VR art gallery](leonardo-vr-art-gallery.md) — FUTURE VR room: major works, HD, dated, timeline story
-- [fxplat v3 scan result + data holes](fxplat-v3-scan-prereqs.md) — ran 11-29, 92/96 conditions, 0 survivors; lead = turbulent-USD pooled; index/Brent holes
+- [fxplat v3 scan result + data holes](fxplat-v3-scan-prereqs.md) — 11-29: 92/96 conditions, 0 survivors; turbulent-USD lead failed confirmation (p 0.91); index/Brent holes
 - [stockdb store](stockdb-store.md) — ~/fxdata-eq/stockdb, 12,982 listed US securities; no delisted; EDGAR + paid source pending

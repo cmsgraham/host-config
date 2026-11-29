@@ -30,3 +30,9 @@ flip (49.6 % of reportable cells > 0, mean -0.001 R); median cost 0.093 R; only 
 at 0), max t 2.46 = C-TURBULENT-USD RE7 D1 long (+0.068 R net, n 774), echoed on USDCAD/AUDUSD and 3 exits. Proposed next:
 one pre-registered test of that cluster on the 2016-2018 confirmation half (needs his OK). Same day: mobile menu fix
 (claude/mobile-menu 4258c29), espejo_ib_25k (claude/espejo-ib-25k a0407d0), bench v5 baseline = (b); all unmerged/undeployed.
+
+## 2026-11-29 confirmation of the one lead: NOT confirmed
+Pre-registered single cell `C-TURBULENT-USD|RE7|D1|long|rev_1R` on 2016-2018 (HZC-20261129-171833-d720fab,
+Cristian's "go"): -0.045 R net, n 187, CI95 -0.109..+0.019, p 0.914. Lead is dead; do not retry other
+turbulent-USD cells/exits on the confirmation half (that was the pre-registered rule). descartadas.yaml entry
+not yet written.
