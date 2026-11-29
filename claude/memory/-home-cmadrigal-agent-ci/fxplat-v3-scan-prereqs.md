@@ -1,6 +1,6 @@
 ---
 name: fxplat-v3-scan-prereqs
-description: Catalogue v3 real scan (approved 11-19) never ran and is NOT launchable as-is - index bars not derived, 2010-2011 index gap, calendar snapshot dir unknown
+description: Catalogue v3 real scan ran 11-29 on 92 of 96 conditions - 0 survivors, gross a coin flip; best lead C-TURBULENT-USD pooled; index and Brent data holes
 metadata:
   type: project
 ---
@@ -21,3 +21,12 @@ A scan registers a row and grows m_cumulative, so do not launch on guesses. I ha
 approved yes, ready no.
 
 Also built that day: [[stockdb-store]].
+
+**2026-11-29 RAN** (operator: "run a first scan on what we have"): HZS-20261129-144247-d720fab, 92 of 96 v3 conditions
+(input state/scan-inputs/catalogue-v3-available-inputs.yaml; left out C-RISK-ON/OFF = index data from 2012, and
+C-BRENT-UP/DOWN-CAD = Dukascopy has no Brent ticks in 2012 and no WTI before 2013; gold complete). Calendar dir is
+~/fxdata/calendar/mt5-2009-2015. Result: 7,848 cells, m 7,858, 0 survivors, 0 interesting, min q_by 1.0. Gross is a coin
+flip (49.6 % of reportable cells > 0, mean -0.001 R); median cost 0.093 R; only 15 cells t>2 (chance alone ~140 if centred
+at 0), max t 2.46 = C-TURBULENT-USD RE7 D1 long (+0.068 R net, n 774), echoed on USDCAD/AUDUSD and 3 exits. Proposed next:
+one pre-registered test of that cluster on the 2016-2018 confirmation half (needs his OK). Same day: mobile menu fix
+(claude/mobile-menu 4258c29), espejo_ib_25k (claude/espejo-ib-25k a0407d0), bench v5 baseline = (b); all unmerged/undeployed.
