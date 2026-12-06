@@ -86,7 +86,7 @@
 - [fxplat always-on on server](fxplat-always-on-on-server.md) — sim, recorders, IB feed on fxplat-server
 - [parallel suite starves gate](parallel-suite-gate-timeout.md) — my heavy suites time out the gate; nice 19, cap xdist
 - [fxplat cost-v4 migration](fxplat-cost-v4-migration.md) — done 10-19 (f3f150b); next F1, V1 re-run
-- [Ollama wslquiet patch](ollama-wslquiet-patch.md) — patched 0.33.2; rollback script; re-apply on upgrade
+- [Ollama wslquiet patch](ollama-wslquiet-patch.md) — 12-05: now 0.40.21+wslquiet2 in ~/.local/ollama-0.40.21 (rollback: previous-target.txt); re-apply on upgrade
 - [fxplat updater never backfills](fxplat-updater-no-backfill.md) — resumes from latest day; check manifests
 - [subagents vs real-data gates](subagent-real-data-gates.md) — briefs forbid real-data runs behind G2c/G3
 - [local builder gap research](local-builder-gap-research.md) — why local stalls; replay bench needs OK
@@ -157,3 +157,4 @@
 - [fxplat v3 scan result + data holes](fxplat-v3-scan-prereqs.md) — 11-29: 92/96 conditions, 0 survivors; turbulent-USD lead failed confirmation (p 0.91); index/Brent holes
 - [stockdb store](stockdb-store.md) — ~/fxdata-eq/stockdb, 12,982 listed US securities; no delisted; EDGAR + paid source pending
 - [Open WebUI login](open-webui-login.md) — user efactura01@gmail.com; password unrecoverable, reset in DB only with OK
+- [GPU-PV reset race](gpu-pv-reset-race.md) — 12-05: distro restarted before pnputil; -19 dxg = dead GPUs, needs another shutdown

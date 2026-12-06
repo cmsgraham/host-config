@@ -30,3 +30,9 @@ any Ollama upgrade (upstream code unchanged through v0.40.6; draft upstream issu
 context (not cut at the 5 s settle deadline), bootstrap discovery deadline 3 s -> 15 s, the --verbose probe gets
 SIGTERM before kill. Binary ~/.local/ollama/bin/ollama-wslquiet2, patch wslquiet2.patch. Before P3 (P1/P2 only):
 1 dxg wait_for_completion in ~41 h (was 8/30 h unpatched). Rollback: symlink to ollama-wslquiet (P1/P2) or ollama.
+
+**2026-12-05 19:38 CST: upgraded to 0.40.21+wslquiet2** (user: "we need to update ollama", for qwen4). Release
+tree ~/.local/ollama-0.40.21 (official tarball, sha256 OK) + patched binary bin/ollama-wslquiet2 built from
+~/.local/ollama/src-0.40.21 (wslquiet2.patch applied cleanly; go1.26.11 via GOTOOLCHAIN; patch tests pass).
+~/.local/bin/ollama -> that binary; old target saved in ~/.local/ollama/previous-target.txt (rollback = relink +
+sudo systemctl restart ollama). Discovery at restart logged ~100 dxg escape -22 lines (see [[gpu-pv-reset-race]]).

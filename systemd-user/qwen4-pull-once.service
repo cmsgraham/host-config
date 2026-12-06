@@ -1,0 +1,8 @@
+[Unit]
+Description=One-shot: resume the qwen4:35b-a3b pull via the gateway after boot (2026-12-05)
+After=default.target
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/agent-ci-oneshot/qwen4-pull.sh
+[Install]
+WantedBy=default.target
