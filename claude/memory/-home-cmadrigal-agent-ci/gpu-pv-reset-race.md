@@ -20,3 +20,15 @@ needed). Unit-tested with a fake wsl.exe. Log() now Write-Host (Write-Output pol
 --shutdown fixes it (my own `wsl.exe --shutdown` is blocked by the classifier: ask the user). Likely restarter: VS Code Remote-WSL
 reconnect or a Windows logon task. Ollama 0.40.21 upgrade itself worked (both 3090s found at 19:38:55).
 Related [[host-crash-2026-10-05]], [[ollama-wslquiet-patch]].
+
+**Same evening, two more resets (20:30, 20:37) and the real loop:** (1) watchdog cooldown never held -
+run_once wrote its pass-start memory over act()'s host_gpu_reset_at, and the key was saved only after the
+reset command (which kills WSL); once the key did land, reconcile()/render_memory() crashed on the scalar
+(every pass dead from 20:42). Fixed agent-ci 93492e4. (2) A boot that starts before pnputil keeps STALE handles
+only in processes started then: the gateway's two long-lived nvidia-smi streams flooded -19 (~336/min) while
+Ollama runners started later worked fine. Cure without a WSL restart: kill those nvidia-smi PIDs, the gateway
+respawns them (did so 20:44, -19 stopped at once). Open question for the user: the rate rule also counts
+benign `escape -22` (nvml) lines that every Ollama model load emits (~30-100 per discovery).
+**Resolved the open question 2026-12-05 21:42 (user: "do 1"):** gateway f84a296 - probe noise (escape/
+query_adapter_info -22/-2, is_feature_enabled -22/-2, reserve_gpu_va -75) is kind `probe`, counted (probe_15m,
+kinds_24h) but NOT rated; -19 is kind `nodev` and rated. Gateway restarted; state ok at once.
