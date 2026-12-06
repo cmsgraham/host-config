@@ -12,8 +12,11 @@ The race: after `wsl --shutdown` (19:44:54) the distro was started again by some
 restarted both GPUs (19:46:18-22). That boot's dxg handles pointed at the old devices: steady ~336 lines/min of
 `dxgkio_escape: -19` + `dxgkio_query_adapter_info: -19` (ENODEV), gateway GPU list empty. The watchdog fired a
 second reset at 19:50:35.
+**FIXED 2026-12-05 (ollama-gateway a1c3229, installed to C:\Users\crist\gpu-pv-reset.ps1, old copy
+.bak-2026-12-05):** shutdown retried up to 4x (exit 5 = never restarts GPUs under a running VM), re-shutdown if
+a distro started during pnputil, post-boot check counts -19 dxg lines and restarts WSL once more (exit 8 = reboot
+needed). Unit-tested with a fake wsl.exe. Log() now Write-Host (Write-Output polluted function returns).
 **How to apply:** if WSL comes up with -19 dxg lines, the GPUs are gone for this boot - only another wsl
---shutdown fixes it. Fix to make: gpu-pv-reset.ps1 must abort/retry when a distro is still Running after the
-shutdown wait (or restart devices BEFORE letting the distro start). Likely restarter: VS Code Remote-WSL
+--shutdown fixes it (my own `wsl.exe --shutdown` is blocked by the classifier: ask the user). Likely restarter: VS Code Remote-WSL
 reconnect or a Windows logon task. Ollama 0.40.21 upgrade itself worked (both 3090s found at 19:38:55).
 Related [[host-crash-2026-10-05]], [[ollama-wslquiet-patch]].
