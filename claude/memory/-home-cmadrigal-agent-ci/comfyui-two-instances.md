@@ -24,3 +24,10 @@ Set up 2026-11-10 for the user's Mac client (192.168.1.97).
   (write markov/hashpanel/data/gpu_requests/request.json {gpu_index,watts,request_id}, then
   `schtasks /run /tn "HashPanel GPU PowerHelper"`; result.json). Kept below 370 W: the 1000 W PSU budget note in
   thermal-profiles/scripts/Test-GpuThermalImpact.ps1 assumes both cards at 250 W. The boot task resets 250 W on reboot.
+
+**2026-12-08 image/voice turn-taking (gateway 7fd53e3).** ComfyUI's 20 GB session lease per card blocked voice even
+between jobs. Now: comfy_supervisor.py idle-stops after COMFY_IDLE_STOP_S=1200 with no job (backup .bak-2026-12-08;
+:8188 still on old code until its next start); Voice mode (`orch_voice_mode`) stops an idle ComfyUI first and returns
+409 image_busy while a job runs; `GET /api/gpu/mode` = mode + image jobs + voice blocker + leases. Before Image mode the
+client must unload voicelab engines (`POST :8765/engines/unload`), or their GPU-0 lease blocks ComfyUI's 20 GB.
+The Mac drives this with the gateway LAN token (X-Gateway-Token) — protocol given to the user 12-08.
