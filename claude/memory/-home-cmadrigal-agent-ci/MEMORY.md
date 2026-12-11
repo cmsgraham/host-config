@@ -141,7 +141,7 @@
 - [handoff 2026-11-07 lab](handoff-2026-11-07-lab.md) — superseded 11-08: lab done, fixes to 27 (fa5ec6c), full worlds pass; merge + S2 v3 await user
 - [overnight autonomy 11-08](overnight-autonomy-2026-11-08.md) — decide E-B/E-Ac fixes alone that night; log every decision; no merge/S2 v3
 - [Windows infection 2026-11-09](windows-infection-2026-11-09.md) — node+python stealer since 11-09 19:10; Chrome closing was the symptom
-- [ComfyUI two instances](comfyui-two-instances.md) — GPU0 :8188 + GPU1 :8189; 20-min idle stop; Mac takes turns via gateway Voice/Image mode + /api/gpu/mode
+- [ComfyUI two instances](comfyui-two-instances.md) — GPU0 :8188 + GPU1 :8189; 4 h idle stop (12-11); Mac takes turns via gateway Voice/Image mode + /api/gpu/mode
 - [fxplat Eventos panel](fxplat-eventos-panel.md) — NVDA shock study + view (g j); timer/redeploy left to operator
 - [boot without logon creds](boot-without-logon-credentials.md) — 11-11 WU reboot: S4U WSL has no Windows creds; NAS mounts fail, GCM push hangs backups, LAN stale until logon
 - [Windows PATH EACCES trap](windows-path-eacces-trap.md) — start agent-ci via systemd-run, not my shell; shell PATH breaks the pandoc test

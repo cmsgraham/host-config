@@ -26,7 +26,7 @@ Set up 2026-11-10 for the user's Mac client (192.168.1.97).
   thermal-profiles/scripts/Test-GpuThermalImpact.ps1 assumes both cards at 250 W. The boot task resets 250 W on reboot.
 
 **2026-12-08 image/voice turn-taking (gateway 7fd53e3).** ComfyUI's 20 GB session lease per card blocked voice even
-between jobs. Now: comfy_supervisor.py idle-stops after COMFY_IDLE_STOP_S=1200 with no job (backup .bak-2026-12-08;
+between jobs. Now: comfy_supervisor.py idle-stops after COMFY_IDLE_STOP_S (code default 1200; drop-ins idle.conf set 14400 on 12-11 after the user hit the 20-min stop twice) (backup .bak-2026-12-08;
 :8188 still on old code until its next start); Voice mode (`orch_voice_mode`) stops an idle ComfyUI first and returns
 409 image_busy while a job runs; `GET /api/gpu/mode` = mode + image jobs + voice blocker + leases. Before Image mode the
 client must unload voicelab engines (`POST :8765/engines/unload`), or their GPU-0 lease blocks ComfyUI's 20 GB.
