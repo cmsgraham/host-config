@@ -32,3 +32,10 @@ benign `escape -22` (nvml) lines that every Ollama model load emits (~30-100 per
 **Resolved the open question 2026-12-05 21:42 (user: "do 1"):** gateway f84a296 - probe noise (escape/
 query_adapter_info -22/-2, is_feature_enabled -22/-2, reserve_gpu_va -75) is kind `probe`, counted (probe_15m,
 kinds_24h) but NOT rated; -19 is kind `nodev` and rated. Gateway restarted; state ok at once.
+
+**2026-12-17:** GPU1 dropped from WSL 09:55 (dryrun flag left on since 12-08 blocked the auto reset). Three reset
+runs all fought a distro that restarted within ~60-90 s of every `wsl --shutdown` (VS Code Remote-WSL and Docker
+Desktop's WSL integration were both open). The 17:27 run got the VM down on try 3, restarted both GPUs, then
+logged ERROR because WSL kept coming back - yet the boot after pnputil (17:35) was clean: 2 CUDA devices, 0 x -19.
+**How to apply:** judge success by boot time > pnputil time + CUDA device count + no -19 lines, not the final log
+line. Before a manual reset: quit Docker Desktop and close VS Code / Ubuntu terminal tabs.
