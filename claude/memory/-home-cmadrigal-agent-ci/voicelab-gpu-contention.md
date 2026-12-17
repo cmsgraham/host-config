@@ -45,3 +45,7 @@ to 4 workers / 22.8 GB free"), so it must have the card to itself. The user appr
 building a gateway **GPU Orchestrator** (view + auto + manual switch) so this becomes a
 one-click Voice/Pipeline mode; until then the pipeline stays STOP-paused while voice runs
 — REMEMBER TO RESUME IT (rm state/STOP + start agent-ci-watchdog@Dukascopy) when done.
+
+**2026-12-17 trap:** the dryrun flag set 2026-12-08 22:07 (image/voice handoff) was never removed; GPU1 dropped out of
+WSL at 09:55 12-17 (dxg -22, CUDA sees 1 GPU; Windows shows both OK) and the watchdog's automatic reset only logged.
+Removed it and ran the reset on the user's "lets restart wsl". After ANY GPU-mode handoff, check this file is gone.
