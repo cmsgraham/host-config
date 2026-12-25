@@ -160,3 +160,4 @@
 - [GPU-PV reset race](gpu-pv-reset-race.md) — 12-05: stale GPU handles after a raced reset; script a1c3229 + watchdog cooldown 93492e4; kill stale nvidia-smi to cure
 - [power cut 2026-12-08](power-cut-2026-12-08.md) — 11.5 h outage; mini PCs need manual power-on; how to tell a power cut from a host hang
 - [party art quality](party-theme-art-quality.md) — Hollywood quality, overnight autonomy 12-11; full Wan, 300px judging, no generated logo/signatures
+- [pentest-lab + security_tier ladder](pentest-lab-ladder.md) — ~/pentest-lab repo; restricted tier = local uncensored builder, never escalates to Claude
