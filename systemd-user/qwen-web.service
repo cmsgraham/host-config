@@ -1,0 +1,16 @@
+[Unit]
+Description=Local Qwen assistant in the browser (http://localhost:4170, this computer only)
+After=network.target
+
+[Service]
+# Loopback only, no token: it can run commands as this user, so never bind it to the LAN.
+ExecStart=%h/.local/qwen-code/node_modules/.bin/qwen serve --port 4170 --hostname 127.0.0.1 --workspace %h/qwen-projects
+WorkingDirectory=%h/qwen-projects
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# the kernel refuses sudo for everything it starts
+NoNewPrivileges=yes
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
