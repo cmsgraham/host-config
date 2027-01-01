@@ -162,3 +162,4 @@
 - [party art quality](party-theme-art-quality.md) — Hollywood quality, overnight autonomy 12-11; full Wan, 300px judging, no generated logo/signatures
 - [pentest-lab + security_tier ladder](pentest-lab-ladder.md) — ~/pentest-lab repo; restricted tier = local uncensored builder, never escalates to Claude
 - [Qwen in Cline: 5 h, nothing delivered](qwen-cline-open-ended-failure.md) — 12-31: dead source + no stop rule + blind terminal; bound the task, how to stop/clean a Cline run
+- [Local agent qa/qtask](local-agent-qa-qtask.md) — 2027-01-01 guarded Cline replacement; branch local-agent unmerged; history A/B in unit bench-ctx
