@@ -21,6 +21,16 @@ Built in branch `local-agent` (worktree ~/agent-ci-local-agent, contrib/local-ag
   "Assistant" -> http://localhost:4170 (`qwen-web.service`, user unit, loopback only). Projects are added there; default ~/qwen-projects.
   Each command is kernel-confined to the project; going outside needs a click ("Yes, allow once"). Proven live.
 
+- **Silent tool calls (fixed 2027-01-01 15:25):** Ollama sends nothing while a model writes a long tool call, so the gateway
+  watchdog cut every file over ~3.6k tokens as "no output". It now reads the runner's `n_gen` lines as progress (gateway.py, uncommitted).
+  Symptom: same step "Processing" for 10+ min; check `journalctl -u ollama-gateway -g aborted`.
+- A/B so far: CT 3/3 (2.21, 3.13, 3.65; 2.21 fails held-out), L27 had 2/3. Other 5 tasks: timer `bench-ctx-night` 01-01 23:30.
+  The bench quits by itself when the Assistant is in use (now run with --wait).
+
+- **Approving each command annoyed the user** (2027-01-01); chosen fix: trusted folders (`~/.qwen/guard/trusted.txt`: qwen-projects,
+  Downloads, Documents, Desktop, and the OneDrive ones, which are the real Desktop/Documents). Deletes there go to
+  `C:\\Users\\crist\\Assistant trash` or `~/Assistant trash`; only outside work, installs, services, publishing and secrets ask.
+
 **Why:** the drift came from a wrong window and no stop rule, not only from the model.
 **How to apply:** turn `context_tokens` on live only if CT beats L27. Run the bench with ~/agent-ci-replay-bench/.venv
 (OpenHands 1.66.0, the baseline's); the live venv has 1.53.0. The bench builds its own builder: new settings must be passed in bench.py too.
