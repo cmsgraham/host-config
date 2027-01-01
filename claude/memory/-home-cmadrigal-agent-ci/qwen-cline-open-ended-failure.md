@@ -17,8 +17,11 @@ Observed causes:
    It pivoted between the same few routes (host -> IPFS -> torrent -> mirrors -> host).
 3. **Blind terminal.** 83 of 339 tool results said Cline could not observe/capture the output (shell integration);
    each left a terminal open (79 by the end) and led to repeated work.
-4. **Lost history (likely).** 65,536-token window with Cline compaction; late on it re-inspected its own files and
-   grepped the agent-ci repo for the book titles.
+4. **Lost history (measured 2027-01-01).** Cline's Ollama context-window setting was blank, so it assumed its built-in
+   32,768, while the gateway grew the real window to 262,144. The prompt reached 260,889 tokens and overflowed at 21:14;
+   from then on Cline re-summarized every ~2-6 min at ~20k tokens (10 summaries). The last summary had turned "get these
+   5 books" into "write a download script" and dropped four of the five titles and every failed route (504, onion,
+   IPFS, torrent). The gateway's own estimate read 136,782 for that 260,889-token prompt (about half).
 5. **Saved before validating.** Downloads got their final book name without a type/size check.
 
 Side effects it caused without asking: `sudo apt-get install tor aria2` (enabled a Tor service), pip packages
