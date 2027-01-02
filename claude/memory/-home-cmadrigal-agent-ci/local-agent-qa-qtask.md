@@ -31,6 +31,15 @@ Built in branch `local-agent` (worktree ~/agent-ci-local-agent, contrib/local-ag
   Downloads, Documents, Desktop, and the OneDrive ones, which are the real Desktop/Documents). Deletes there go to
   `C:\\Users\\crist\\Assistant trash` or `~/Assistant trash`; only outside work, installs, services, publishing and secrets ask.
 
+- **Task card + checks + reviewer (live 2027-01-01 evening):** Qwen proposes a card, the user says "ok", check.py runs the card's
+  checks in a real Chromium (two-tab step included), gemma4:31b reviews; the "Claude review" switch beside the message box sends
+  that review to Claude instead (a full task with it ON is still unproven). Stop hook limit patched 60 s -> 15 min (stop-limit.mjs).
+- **Thinking limit: tested, left OFF** (gateway `ASSISTANT_THINK_LIMIT`, thinkcap.py, uncommitted). 7 of 276 steps held 28% of output,
+  but a cut model guesses: hard counting question right uncut, wrong when cut at 2000 and 5000. Qwen's "low" effort does not prevent
+  long thoughts; Ollama ignores budget options.
+- **Bigger time loss is model swapping:** each Gemma review evicts Qwen (1.5-3.5 min per review), and Qwen Code's
+  `ui.enableFollowupSuggestions` (default on) reloads it once more after every answer. Proposed to the user, not changed yet.
+
 **Why:** the drift came from a wrong window and no stop rule, not only from the model.
 **How to apply:** turn `context_tokens` on live only if CT beats L27. Run the bench with ~/agent-ci-replay-bench/.venv
 (OpenHands 1.66.0, the baseline's); the live venv has 1.53.0. The bench builds its own builder: new settings must be passed in bench.py too.
